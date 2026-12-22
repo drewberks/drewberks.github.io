@@ -1,0 +1,65 @@
+/* ============================================================
+   STYLE — the look of every page. You rarely need to touch this.
+   Colors are the classic 1990s browser defaults.
+   ============================================================ */
+
+body {
+  background: #ffffff;
+  color: #000000;
+  font-family: "Times New Roman", Times, serif;
+  font-size: 18px;
+  line-height: 1.4;
+  max-width: 760px;
+  margin: 24px auto;
+  padding: 0 16px;
+}
+
+a         { color: #0000ee; }   /* unvisited link: blue   */
+a:visited { color: #551a8b; }   /* visited link:   purple */
+a:active  { color: #ee0000; }   /* while clicking: red    */
+
+h1 { font-size: 32px; margin: 0 0 4px 0; }
+h2 { font-size: 24px; margin-top: 32px; }
+h3 { font-size: 19px; margin: 20px 0 4px 0; }
+
+img { max-width: 100%; height: auto; border: 0; }
+hr  { border: 0; border-top: 1px solid #808080; margin: 24px 0; }
+ul  { padding-left: 22px; }
+li  { margin-bottom: 4px; }
+
+.small { font-size: 15px; color: #555555; }
+
+/* the row of text links at the bottom of every page */
+.nav { text-align: center; margin: 32px 0 8px 0; font-size: 17px; }
+
+/* ---------- home page: the card spread ---------- */
+.spread { margin: 24px auto; border-collapse: separate; border-spacing: 10px; }
+.spread td { text-align: center; vertical-align: top; width: 120px; }
+.card {
+  display: block;
+  width: 96px;
+  height: 150px;
+  margin: 0 auto 6px auto;
+  border: 3px outset #c0c0c0;
+  background-color: #000080;
+  background-image: repeating-linear-gradient(45deg, #000080 0 8px, #1e3c9c 8px 16px);
+  color: #ffff00;
+  font-size: 26px;
+  line-height: 150px;
+  text-decoration: none;
+}
+.card:visited { color: #ffff00; }
+.card:hover   { border-style: inset; background: #ffffcc; color: #000080; }
+.label { font-size: 16px; }
+
+#drawn { margin: 16px auto; max-width: 420px; text-align: center; }
+button { font-family: inherit; font-size: 17px; padding: 4px 14px; border: 2px outset #c0c0c0; background: #e0e0e0; cursor: pointer; }
+button:active { border-style: inset; }
+
+/* ---------- work page ---------- */
+.work { margin: 0 0 36px 0; }
+.work img { display: block; margin-bottom: 6px; }
+.caption { font-size: 16px; }
+
+/* ---------- CV page ---------- */
+.cv li { list-style: none; margin-left: -22px; }

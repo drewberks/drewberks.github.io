@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work &mdash; Andrew Berkman</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<p><a href="index.html">&larr; Andrew Berkman</a></p>
+<h1>Work</h1>
+<!-- This page builds itself from works.js. To add or change art, edit works.js, not this file. -->
+<p id="years"></p>
+<hr>
+<div id="list"></div>
+<noscript><p>Turn on JavaScript to see the images.</p></noscript>
+
+<p class="nav">
+  [ <a href="index.html">home</a> | <a href="work.html">work</a> | <a href="oracle.html">oracle readings</a> |
+  <a href="about.html">about</a> | <a href="cv.html">cv</a> | <a href="contact.html">contact</a> ]
+</p>
+<p class="small" style="text-align:center">&copy; 2026 Andrew Berkman</p>
+
+<script src="works.js"></script>
+<script>
+  var years = [], html = "";
+  WORKS.forEach(function (w) { if (years.indexOf(w.year) < 0) years.push(w.year); });
+  years.sort(function (a, b) { return b - a; });
+  document.getElementById("years").innerHTML =
+    years.map(function (y) { return '<a href="#y' + y + '">' + y + '</a>'; }).join(" | ");
+  years.forEach(function (y) {
+    html += '<h2 id="y' + y + '">' + y + '</h2>';
+    WORKS.filter(function (w) { return w.year === y; }).forEach(function (w) {
+      var bits = [w.medium, w.size, w.note].filter(Boolean).join("<br>");
+      html += '<div class="work"><a href="' + w.image + '"><img src="' + w.image +
+              '" alt="' + w.title + '" loading="lazy"></a>' +
+              '<div class="caption"><i>' + w.title + '</i>, ' + w.year +
+              (bits ? '<br>' + bits : '') + '</div></div>';
+    });
+  });
+  document.getElementById("list").innerHTML = html;
+</script>
+</body>
+</html>

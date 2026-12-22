@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Andrew Berkman</title>
+<meta name="description" content="Andrew Berkman, artist. Painting, drawing and participatory work.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<center>
+<h1>Andrew Berkman</h1>
+<p>painting &middot; drawing &middot; participatory work</p>
+
+<p><i>Pick a card.</i></p>
+
+<!-- The spread: one card on top ("overall") and three below
+     (past, present, future), the same layout as an Oracle Reading.
+     Each card is a link. Change href="..." to send a card somewhere else. -->
+<table class="spread">
+  <tr>
+    <td></td>
+    <td><a class="card" href="about.html" title="About">&#9788;</a><span class="label">overall<br><a href="about.html">about</a></span></td>
+    <td></td>
+  </tr>
+  <tr>
+    <td><a class="card" href="cv.html" title="CV">&#9790;</a><span class="label">past<br><a href="cv.html">cv</a></span></td>
+    <td><a class="card" href="work.html" title="Work">&#9733;</a><span class="label">present<br><a href="work.html">work</a></span></td>
+    <td><a class="card" href="contact.html" title="Contact">&#9993;</a><span class="label">future<br><a href="contact.html">contact</a></span></td>
+  </tr>
+</table>
+
+<p>Or let the deck choose: <button onclick="drawCard()">draw a card</button></p>
+<div id="drawn"></div>
+
+<p><a href="oracle.html">What is an Oracle Reading?</a></p>
+</center>
+
+<hr>
+<!-- NEWS: add a line at the top when something happens. Delete old lines whenever. -->
+<h3>News</h3>
+<ul>
+  <li>Dec 2026 &mdash; New website.</li>
+  <li>June 2026 &mdash; <i>Trust in the Moment</i>, solo exhibition, ON Gallery, Florence.</li>
+</ul>
+
+<p class="nav">
+  [ <a href="index.html">home</a> | <a href="work.html">work</a> | <a href="oracle.html">oracle readings</a> |
+  <a href="about.html">about</a> | <a href="cv.html">cv</a> | <a href="contact.html">contact</a> ]
+</p>
+<p class="small" style="text-align:center">&copy; 2026 Andrew Berkman</p>
+
+<script src="works.js"></script>
+<script>
+  // Shows one random piece from works.js
+  function drawCard() {
+    var w = WORKS[Math.floor(Math.random() * WORKS.length)];
+    var bits = [w.year, w.medium, w.size].filter(Boolean).join(", ");
+    document.getElementById("drawn").innerHTML =
+      '<a href="' + w.image + '"><img src="' + w.image + '" alt="' + w.title + '"></a>' +
+      '<p class="caption"><i>' + w.title + '</i><br>' + bits + '</p>' +
+      '<p>What do you see? <a href="work.html">See all the work</a></p>';
+  }
+</script>
+</body>
+</html>
