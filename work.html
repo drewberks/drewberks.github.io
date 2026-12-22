@@ -8,12 +8,12 @@
 </head>
 <body>
 
+<!-- This page builds itself from works.js. To add or change art, edit works.js, not this file.
+     Each year is its own page: work.html?year=2026, work.html?year=2025 ... -->
 <p><a href="index.html">&larr; Andrew Berkman</a></p>
-<h1>Work</h1>
-<!-- This page builds itself from works.js. To add or change art, edit works.js, not this file. -->
-<p id="years"></p>
-<hr>
-<div id="list"></div>
+<h1 id="heading">Work</h1>
+<p id="years" class="years"></p>
+<div id="grid" class="grid"></div>
 <noscript><p>Turn on JavaScript to see the images.</p></noscript>
 
 <p class="nav">
@@ -24,22 +24,30 @@
 
 <script src="works.js"></script>
 <script>
-  var years = [], html = "";
+  // which years exist, newest first
+  var years = [];
   WORKS.forEach(function (w) { if (years.indexOf(w.year) < 0) years.push(w.year); });
   years.sort(function (a, b) { return b - a; });
-  document.getElementById("years").innerHTML =
-    years.map(function (y) { return '<a href="#y' + y + '">' + y + '</a>'; }).join(" | ");
-  years.forEach(function (y) {
-    html += '<h2 id="y' + y + '">' + y + '</h2>';
-    WORKS.filter(function (w) { return w.year === y; }).forEach(function (w) {
-      var bits = [w.medium, w.size, w.note].filter(Boolean).join("<br>");
-      html += '<div class="work"><a href="' + w.image + '"><img src="' + w.image +
-              '" alt="' + w.title + '" loading="lazy"></a>' +
-              '<div class="caption"><i>' + w.title + '</i>, ' + w.year +
-              (bits ? '<br>' + bits : '') + '</div></div>';
-    });
+
+  // the year in the address (work.html?year=2025), or the newest year
+  var m = location.search.match(/year=(\d+)/);
+  var year = m ? Number(m[1]) : years[0];
+
+  document.getElementById("heading").textContent = "Work, " + year;
+  document.title = "Work, " + year + " \u2014 Andrew Berkman";
+  document.getElementById("years").innerHTML = years.map(function (y) {
+    return y === year ? "<b>[" + y + "]</b>" : '<a href="work.html?year=' + y + '">' + y + "</a>";
+  }).join(" &nbsp; ");
+
+  var html = "";
+  WORKS.forEach(function (w, i) {
+    if (w.year !== year) return;
+    var thumb = w.image.replace("images/", "images/thumbs/");
+    html += '<a class="tile" href="piece.html?n=' + i + '" title="' + w.title + '">' +
+            '<img src="' + thumb + '" alt="' + w.title + '" loading="lazy" ' +
+            'onerror="this.onerror=null;this.src=\'' + w.image + '\'"></a>';
   });
-  document.getElementById("list").innerHTML = html;
+  document.getElementById("grid").innerHTML = html;
 </script>
 </body>
 </html>

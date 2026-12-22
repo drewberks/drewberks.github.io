@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work &mdash; Andrew Berkman</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Shows one artwork from works.js, big, with its details. Don't edit; edit works.js. -->
+<p id="back"></p>
+<div id="piece"></div>
+<p id="pager" style="text-align:center"></p>
+
+<p class="nav">
+  [ <a href="index.html">home</a> | <a href="work.html">work</a> | <a href="oracle.html">oracle readings</a> |
+  <a href="about.html">about</a> | <a href="cv.html">cv</a> | <a href="contact.html">contact</a> ]
+</p>
+<p class="small" style="text-align:center">&copy; 2026 Andrew Berkman</p>
+
+<script src="works.js"></script>
+<script>
+  var m = location.search.match(/n=(\d+)/);
+  var n = m ? Number(m[1]) : 0;
+  var w = WORKS[n] || WORKS[0];
+  var same = [];
+  WORKS.forEach(function (x, i) { if (x.year === w.year) same.push(i); });
+  var k = same.indexOf(n);
+  var prev = same[(k - 1 + same.length) % same.length];
+  var next = same[(k + 1) % same.length];
+
+  document.title = w.title + " \u2014 Andrew Berkman";
+  document.getElementById("back").innerHTML =
+    '<a href="work.html?year=' + w.year + '">&larr; Back to ' + w.year + '</a>';
+  var bits = [w.year, w.medium, w.size, w.note].filter(Boolean).join("<br>");
+  document.getElementById("piece").innerHTML =
+    '<a href="' + w.image + '"><img class="big" src="' + w.image + '" alt="' + w.title + '"></a>' +
+    '<p class="caption"><i>' + w.title + '</i><br>' + bits + '</p>' +
+    (w.more || []).map(function (src) {
+      return '<a href="' + src + '"><img class="big more" src="' + src + '" alt="' + w.title + '"></a>';
+    }).join("");
+  document.getElementById("pager").innerHTML =
+    '<a href="piece.html?n=' + prev + '">&laquo; previous</a> &nbsp;|&nbsp; ' +
+    (k + 1) + ' of ' + same.length + ' &nbsp;|&nbsp; <a href="piece.html?n=' + next + '">next &raquo;</a>';
+  document.onkeydown = function (e) {
+    if (e.key === "ArrowLeft") location.href = "piece.html?n=" + prev;
+    if (e.key === "ArrowRight") location.href = "piece.html?n=" + next;
+  };
+</script>
+</body>
+</html>

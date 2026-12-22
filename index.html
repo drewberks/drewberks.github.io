@@ -55,10 +55,10 @@
 <script>
   // Shows one random piece from works.js
   function drawCard() {
-    var w = WORKS[Math.floor(Math.random() * WORKS.length)];
+    var n = Math.floor(Math.random() * WORKS.length), w = WORKS[n];
     var bits = [w.year, w.medium, w.size].filter(Boolean).join(", ");
     document.getElementById("drawn").innerHTML =
-      '<a href="' + w.image + '"><img src="' + w.image + '" alt="' + w.title + '"></a>' +
+      '<a href="piece.html?n=' + n + '"><img src="' + w.image + '" alt="' + w.title + '"></a>' +
       '<p class="caption"><i>' + w.title + '</i><br>' + bits + '</p>' +
       '<p>What do you see? <a href="work.html">See all the work</a></p>';
   }

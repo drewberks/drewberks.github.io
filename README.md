@@ -7,7 +7,8 @@ A plain HTML website. There's no build step and nothing to install. Every page i
 | File | What it is |
 |---|---|
 | index.html | Home page. The card spread, "draw a card", and News |
-| work.html | Work page. It builds itself from **works.js**; don't edit it |
+| work.html | Work pages, one per year (work.html?year=2026). They build themselves from **works.js**; don't edit them |
+| piece.html | The page for a single artwork, with its details; also built from works.js |
 | works.js | **Your list of artworks. This is where you add art** |
 | oracle.html | Oracle Readings page |
 | about.html | Bio and statement |
@@ -19,7 +20,7 @@ A plain HTML website. There's no build step and nothing to install. Every page i
 
 ## Common edits
 
-- **Add an artwork:** put the image in `images/` (about 1600 px wide, name like `2027-new-painting.jpg`, no spaces). Open `works.js`, copy a line, paste it at the top, and change the words. Keep the comma at the end.
+- **Add an artwork:** put the image in `images/` (about 1600 px wide, name like `2027-new-painting.jpg`, no spaces). Open `works.js`, copy a line, paste it at the top, and change the words. Keep the comma at the end. Optionally put a smaller copy (about 600 px) with the same name in `images/thumbs/` so the grid loads faster; if you skip it, the grid uses the big image.
 - **Add news:** in `index.html`, find `<h3>News</h3>` and add a `<li>` line.
 - **Change the CV:** in `cv.html`, copy a `<li> ... </li>` line and edit it.
 - **Check your changes before publishing:** double-click `index.html` to open it in your browser.
