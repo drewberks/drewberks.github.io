@@ -70,3 +70,18 @@ button:active { border-style: inset; }
 
 /* ---------- CV page ---------- */
 .cv li { list-style: none; margin-left: -22px; }
+
+/* ---------- about page ---------- */
+.portrait { float: left; width: 170px; margin: 4px 16px 8px 0; border: 1px solid #c0c0c0; }
+.hello { font-size: 24px; font-weight: bold; margin-top: 0; }
+table.facts { border-collapse: collapse; width: 100%; font-size: 17px; }
+table.facts td { border: 1px solid #808080; padding: 4px 8px; vertical-align: top; }
+table.facts td:first-child { background: #e0e0e0; white-space: nowrap; width: 1%; }
+ul.practices li { margin-bottom: 8px; }
+details summary { color: #0000ee; text-decoration: underline; cursor: pointer; margin-bottom: 8px; }
+@media (max-width: 480px) { .portrait { width: 120px; } }
+
+/* ---------- two pictures side by side ---------- */
+.two-up { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; }
+.two-up img { width: 100%; height: 100%; object-fit: cover; }
+.figcap { font-size: 15px; color: #555555; margin-top: 4px; }
